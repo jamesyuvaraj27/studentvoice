@@ -40,6 +40,13 @@ enum Status {
   ARCHIVED
 }
 
+enum StudentYear {
+  FIRST
+  SECOND
+  THIRD
+  FOURTH
+}
+
 model User {
   id             String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   username       String         @unique @db.VarChar(50)
@@ -71,20 +78,22 @@ model Department {
 }
 
 model Complaint {
-  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  departmentId  String    @map("department_id") @db.Uuid
-  issueType     IssueType @map("issue_type")
-  priority      Priority  @default(MEDIUM)
-  complaintText String    @map("complaint_text") @db.Text
-  status        Status    @default(NEW)
-  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  departmentId  String      @map("department_id") @db.Uuid
+  issueType     IssueType   @map("issue_type")
+  priority      Priority    @default(MEDIUM)
+  year          StudentYear @map("year")
+  complaintText String      @map("complaint_text") @db.Text
+  status        Status      @default(NEW)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz
 
   department    Department @relation(fields: [departmentId], references: [id])
 
   @@index([departmentId], map: "idx_complaints_department_id")
   @@index([status], map: "idx_complaints_status")
   @@index([priority], map: "idx_complaints_priority")
+  @@index([year], map: "idx_complaints_year")
   @@index([createdAt(sort: Desc)], map: "idx_complaints_created_at")
   @@index([issueType], map: "idx_complaints_issue_type")
   @@map("complaints")

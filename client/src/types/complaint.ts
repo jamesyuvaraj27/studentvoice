@@ -31,3 +31,19 @@ export const IssueType = {
 } as const;
 
 export type IssueType = (typeof IssueType)[keyof typeof IssueType];
+
+export const StudentYear = {
+  FIRST: 'FIRST',
+  SECOND: 'SECOND',
+  THIRD: 'THIRD',
+  FOURTH: 'FOURTH',
+} as const;
+
+export type StudentYear = (typeof StudentYear)[keyof typeof StudentYear];
+
+export const StudentYearLabels: Record<StudentYear, string> = {
+  FIRST: '1st Year',
+  SECOND: '2nd Year',
+  THIRD: '3rd Year',
+  FOURTH: '4th Year',
+};

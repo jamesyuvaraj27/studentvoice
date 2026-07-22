@@ -7,12 +7,13 @@ import { generateComplaintsExcel } from '../export/export.service';
 
 // Public: Submit anonymous complaint
 export const submit = asyncHandler(async (req: Request, res: Response) => {
-  const { departmentId, issueType, priority, complaintText, captchaId, captchaAnswer } = req.body;
+  const { departmentId, issueType, priority, year, complaintText, captchaId, captchaAnswer } = req.body;
 
   const complaint = await complaintService.submitComplaint({
     departmentId,
     issueType,
     priority,
+    year,
     complaintText,
     captchaId,
     captchaAnswer,
@@ -29,7 +30,7 @@ export const submit = asyncHandler(async (req: Request, res: Response) => {
 
 // Admin only: List all complaints
 export const listComplaintsAdmin = asyncHandler(async (req: Request, res: Response) => {
-  const { page, limit, startDate, endDate, departmentId, issueType, priority, status, sortBy, sortOrder } = req.query as any;
+  const { page, limit, startDate, endDate, departmentId, issueType, priority, status, year, sortBy, sortOrder } = req.query as any;
 
   const result = await complaintService.getComplaints({
     role: 'ADMIN',
@@ -38,6 +39,7 @@ export const listComplaintsAdmin = asyncHandler(async (req: Request, res: Respon
     status,
     priority,
     issueType,
+    year,
     startDate,
     endDate,
     search: req.query.search as string,
@@ -58,7 +60,7 @@ export const listComplaintsAdmin = asyncHandler(async (req: Request, res: Respon
 
 // HOD only: List department complaints
 export const listComplaintsHod = asyncHandler(async (req: Request, res: Response) => {
-  const { page, limit, startDate, endDate, issueType, priority, status, sortBy, sortOrder } = req.query as any;
+  const { page, limit, startDate, endDate, issueType, priority, status, year, sortBy, sortOrder } = req.query as any;
   const user = req.user!;
 
   const result = await complaintService.getComplaints({
@@ -67,6 +69,7 @@ export const listComplaintsHod = asyncHandler(async (req: Request, res: Response
     status,
     priority,
     issueType,
+    year,
     startDate,
     endDate,
     search: req.query.search as string,
@@ -170,7 +173,7 @@ export const getStatsHod = asyncHandler(async (req: Request, res: Response) => {
 
 // Admin only: Export complaints to Excel
 export const exportComplaintsAdmin = asyncHandler(async (req: Request, res: Response) => {
-  const { startDate, endDate, departmentId, issueType, priority, status } = req.query as any;
+  const { startDate, endDate, departmentId, issueType, priority, status, year } = req.query as any;
 
   const result = await complaintService.getComplaints({
     role: 'ADMIN',
@@ -179,6 +182,7 @@ export const exportComplaintsAdmin = asyncHandler(async (req: Request, res: Resp
     status,
     priority,
     issueType,
+    year,
     startDate,
     endDate,
     search: req.query.search as string,
@@ -197,7 +201,7 @@ export const exportComplaintsAdmin = asyncHandler(async (req: Request, res: Resp
 
 // HOD only: Export department complaints to Excel
 export const exportComplaintsHod = asyncHandler(async (req: Request, res: Response) => {
-  const { startDate, endDate, issueType, priority, status } = req.query as any;
+  const { startDate, endDate, issueType, priority, status, year } = req.query as any;
   const user = req.user!;
 
   const result = await complaintService.getComplaints({
@@ -206,6 +210,7 @@ export const exportComplaintsHod = asyncHandler(async (req: Request, res: Respon
     status,
     priority,
     issueType,
+    year,
     startDate,
     endDate,
     search: req.query.search as string,

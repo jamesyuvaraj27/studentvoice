@@ -20,6 +20,7 @@ export const ComplaintPage: React.FC = () => {
   const [departmentId, setDepartmentId] = useState('');
   const [issueType, setIssueType] = useState('');
   const [priority, setPriority] = useState('MEDIUM');
+  const [year, setYear] = useState('');
   const [complaintText, setComplaintText] = useState('');
   const [captchaAnswer, setCaptchaAnswer] = useState('');
 
@@ -69,6 +70,10 @@ export const ComplaintPage: React.FC = () => {
       setValidationErrors((prev) => ({ ...prev, departmentId: 'Please select a department.' }));
       hasErrors = true;
     }
+    if (!year) {
+      setValidationErrors((prev) => ({ ...prev, year: 'Please select your student year.' }));
+      hasErrors = true;
+    }
     if (!issueType) {
       setValidationErrors((prev) => ({ ...prev, issueType: 'Please select an issue category.' }));
       hasErrors = true;
@@ -91,6 +96,7 @@ export const ComplaintPage: React.FC = () => {
         departmentId,
         issueType,
         priority,
+        year,
         complaintText,
         captchaId: captcha?.captchaId,
         captchaAnswer,
@@ -216,8 +222,30 @@ export const ComplaintPage: React.FC = () => {
             </div>
 
             <div className="row">
+              {/* Student Year selection */}
+              <div className="col col-50">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="year">Student Year</label>
+                  <select
+                    id="year"
+                    className={`input-field ${validationErrors.year ? 'error' : ''}`}
+                    value={year}
+                    onChange={(e) => setYear(e.target.value)}
+                    disabled={loading}
+                    required
+                  >
+                    <option value="">Select year...</option>
+                    <option value="FIRST">1st Year</option>
+                    <option value="SECOND">2nd Year</option>
+                    <option value="THIRD">3rd Year</option>
+                    <option value="FOURTH">4th Year</option>
+                  </select>
+                  {validationErrors.year && <span className="error-text">{validationErrors.year}</span>}
+                </div>
+              </div>
+
               {/* Issue Type */}
-              <div className="col col-50" style={{ flexBasis: '100%' }}>
+              <div className="col col-50">
                 <div className="form-group">
                   <label className="form-label" htmlFor="issueType">Issue Category</label>
                   <select

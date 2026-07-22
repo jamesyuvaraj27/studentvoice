@@ -1,11 +1,12 @@
 import { z } from 'zod';
-import { IssueType, Priority, Status } from '@prisma/client';
+import { IssueType, Priority, Status, StudentYear } from '@prisma/client';
 
 export const submitComplaintSchema = z.object({
   body: z.object({
     departmentId: z.string({ required_error: 'Department is required' }).uuid('Invalid department reference'),
     issueType: z.nativeEnum(IssueType, { errorMap: () => ({ message: 'Invalid issue type selected' }) }),
     priority: z.nativeEnum(Priority, { errorMap: () => ({ message: 'Invalid priority level selected' }) }).default(Priority.MEDIUM),
+    year: z.nativeEnum(StudentYear, { errorMap: () => ({ message: 'Please select student year' }) }),
     complaintText: z.string({ required_error: 'Complaint text is required' })
       .min(50, 'Complaint description must be at least 50 characters')
       .max(1000, 'Complaint description cannot exceed 1000 characters')
@@ -25,6 +26,7 @@ export const complaintFilterSchema = z.object({
     issueType: z.nativeEnum(IssueType).optional(),
     priority: z.nativeEnum(Priority).optional(),
     status: z.nativeEnum(Status).optional(),
+    year: z.nativeEnum(StudentYear).optional(),
     search: z.string().optional(),
     sortBy: z.string().optional().default('createdAt'),
     sortOrder: z.enum(['asc', 'desc']).optional().default('desc'),

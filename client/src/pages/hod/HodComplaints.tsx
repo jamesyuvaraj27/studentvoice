@@ -14,13 +14,14 @@ import {
   RefreshCcw
 } from 'lucide-react';
 import api, { type ApiError } from '../../services/api';
-import { Status, Priority, IssueType } from '../../types/complaint';
+import { Status, Priority, IssueType, StudentYear, StudentYearLabels } from '../../types/complaint';
 
 interface Complaint {
   id: string;
   issueType: IssueType;
   priority: Priority;
   status: Status;
+  year: StudentYear;
   complaintText: string;
   createdAt: string;
 }
@@ -30,6 +31,7 @@ export const HodComplaints: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [priorityFilter, setPriorityFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
+  const [yearFilter, setYearFilter] = useState('');
   const [searchFilter, setSearchFilter] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
@@ -64,6 +66,7 @@ export const HodComplaints: React.FC = () => {
       if (statusFilter) queryParams.status = statusFilter;
       if (priorityFilter) queryParams.priority = priorityFilter;
       if (categoryFilter) queryParams.issueType = categoryFilter;
+      if (yearFilter) queryParams.year = yearFilter;
       if (searchFilter) queryParams.search = searchFilter;
       if (startDate) queryParams.startDate = new Date(startDate).toISOString();
       if (endDate) queryParams.endDate = new Date(endDate).toISOString();
@@ -81,7 +84,7 @@ export const HodComplaints: React.FC = () => {
 
   useEffect(() => {
     fetchComplaints();
-  }, [currentPage, statusFilter, priorityFilter, categoryFilter, sortBy, sortOrder, startDate, endDate]);
+  }, [currentPage, statusFilter, priorityFilter, categoryFilter, yearFilter, sortBy, sortOrder, startDate, endDate]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,6 +98,7 @@ export const HodComplaints: React.FC = () => {
       if (statusFilter) queryParams.status = statusFilter;
       if (priorityFilter) queryParams.priority = priorityFilter;
       if (categoryFilter) queryParams.issueType = categoryFilter;
+      if (yearFilter) queryParams.year = yearFilter;
       if (searchFilter) queryParams.search = searchFilter;
       if (startDate) queryParams.startDate = new Date(startDate).toISOString();
       if (endDate) queryParams.endDate = new Date(endDate).toISOString();
@@ -236,6 +240,17 @@ export const HodComplaints: React.FC = () => {
               {/* Advanced filter dropdowns */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', borderTop: '1px solid var(--border-color)', paddingTop: '16px' }}>
                 <div style={{ flex: 1, minWidth: '150px' }}>
+                  <label className="form-label" style={{ fontSize: '11px', marginBottom: '6px' }}>Year</label>
+                  <select className="input-field" value={yearFilter} onChange={(e) => { setYearFilter(e.target.value); setCurrentPage(1); }} style={{ padding: '8px 12px', fontSize: '13px' }}>
+                    <option value="">All Years</option>
+                    <option value="FIRST">1st Year</option>
+                    <option value="SECOND">2nd Year</option>
+                    <option value="THIRD">3rd Year</option>
+                    <option value="FOURTH">4th Year</option>
+                  </select>
+                </div>
+
+                <div style={{ flex: 1, minWidth: '150px' }}>
                   <label className="form-label" style={{ fontSize: '11px', marginBottom: '6px' }}>Status</label>
                   <select className="input-field" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }} style={{ padding: '8px 12px', fontSize: '13px' }}>
                     <option value="">All Statuses</option>
@@ -325,6 +340,7 @@ export const HodComplaints: React.FC = () => {
                       <th style={{ cursor: 'pointer' }} onClick={() => { setSortBy('createdAt'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
                         Date Submited {sortBy === 'createdAt' && (sortOrder === 'asc' ? '▲' : '▼')}
                       </th>
+                      <th>Year</th>
                       <th>Category</th>
                       <th style={{ cursor: 'pointer' }} onClick={() => { setSortBy('priority'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
                         Priority {sortBy === 'priority' && (sortOrder === 'asc' ? '▲' : '▼')}
@@ -339,6 +355,7 @@ export const HodComplaints: React.FC = () => {
                     {(complaints || []).map((c) => (
                       <tr key={c.id}>
                         <td>{new Date(c.createdAt).toLocaleDateString(undefined, { dateStyle: 'medium' })}</td>
+                        <td style={{ fontWeight: '500' }}>{StudentYearLabels[c.year] || c.year}</td>
                         <td style={{ fontWeight: '500', color: 'var(--text-primary)' }}>{getIssueLabel(c.issueType)}</td>
                         <td>
                           <span className={`badge ${getPriorityBadgeClass(c.priority)}`}>
@@ -429,6 +446,10 @@ export const HodComplaints: React.FC = () => {
                 </div>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', marginBottom: '24px' }}>
+                  <div>
+                    <span className="form-label" style={{ fontSize: '10px' }}>Student Year</span>
+                    <div style={{ fontWeight: '600', marginTop: '4px' }}>{StudentYearLabels[selectedComplaint.year] || selectedComplaint.year}</div>
+                  </div>
                   <div>
                     <span className="form-label" style={{ fontSize: '10px' }}>Category</span>
                     <div style={{ fontWeight: '600', marginTop: '4px' }}>{getIssueLabel(selectedComplaint.issueType)}</div>

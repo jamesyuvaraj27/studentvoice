@@ -1,5 +1,12 @@
 import ExcelJS from 'exceljs';
 
+const yearLabels: Record<string, string> = {
+  FIRST: '1st Year',
+  SECOND: '2nd Year',
+  THIRD: '3rd Year',
+  FOURTH: '4th Year',
+};
+
 export const generateComplaintsExcel = async (complaints: any[]): Promise<any> => {
   const workbook = new ExcelJS.Workbook();
   const worksheet = workbook.addWorksheet('Complaints Log');
@@ -9,6 +16,7 @@ export const generateComplaintsExcel = async (complaints: any[]): Promise<any> =
     { header: 'Complaint ID', key: 'id', width: 38 },
     { header: 'Department', key: 'deptName', width: 35 },
     { header: 'Code', key: 'deptCode', width: 10 },
+    { header: 'Student Year', key: 'year', width: 15 },
     { header: 'Issue Category', key: 'issueType', width: 25 },
     { header: 'Priority', key: 'priority', width: 12 },
     { header: 'Status', key: 'status', width: 15 },
@@ -22,6 +30,7 @@ export const generateComplaintsExcel = async (complaints: any[]): Promise<any> =
       id: c.id,
       deptName: c.department?.name || 'Unknown',
       deptCode: c.department?.code || 'N/A',
+      year: yearLabels[c.year] || c.year || 'N/A',
       issueType: c.issueType,
       priority: c.priority,
       status: c.status,

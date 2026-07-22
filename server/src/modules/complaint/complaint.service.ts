@@ -1,4 +1,4 @@
-import { Prisma, Status, Priority, IssueType } from '@prisma/client';
+import { Prisma, Status, Priority, IssueType, StudentYear } from '@prisma/client';
 import prisma from '../../config/database';
 import { AppError } from '../../utils/appError';
 import { verifyCaptcha } from '../captcha/captcha.service';
@@ -7,6 +7,7 @@ interface ComplaintSubmission {
   departmentId: string;
   issueType: IssueType;
   priority: Priority;
+  year: StudentYear;
   complaintText: string;
   captchaId: string;
   captchaAnswer: string;
@@ -19,6 +20,7 @@ interface ComplaintFilters {
   status?: Status;
   priority?: Priority;
   issueType?: IssueType;
+  year?: StudentYear;
   startDate?: string;
   endDate?: string;
   search?: string;
@@ -51,6 +53,7 @@ export const submitComplaint = async (data: ComplaintSubmission) => {
       departmentId: data.departmentId,
       issueType: data.issueType,
       priority: data.priority,
+      year: data.year,
       complaintText: data.complaintText,
       status: Status.NEW,
     },
@@ -83,6 +86,9 @@ export const getComplaints = async (filters: ComplaintFilters) => {
   }
   if (filters.issueType) {
     where.issueType = filters.issueType;
+  }
+  if (filters.year) {
+    where.year = filters.year;
   }
 
   // Date Range Filtering
