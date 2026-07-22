@@ -14,7 +14,7 @@ import {
   RefreshCcw
 } from 'lucide-react';
 import api, { type ApiError } from '../../services/api';
-import { Status, Priority, IssueType } from '@prisma/client';
+import { Status, Priority, IssueType } from '../../types/complaint';
 
 interface Complaint {
   id: string;

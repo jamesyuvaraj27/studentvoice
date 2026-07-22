@@ -13,7 +13,7 @@ import {
   Trash2
 } from 'lucide-react';
 import api, { type ApiError } from '../../services/api';
-import { Status, Priority, IssueType } from '@prisma/client';
+import { Status, Priority, IssueType } from '../../types/complaint';
 
 interface Department {
   id: string;
