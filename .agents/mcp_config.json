@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "threeui": {
+      "serverUrl": "https://threeui.com/api/mcp"
+    }
+  }
+}
